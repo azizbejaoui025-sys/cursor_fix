@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Cards</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .pricing-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .pricing-card {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .pricing-card.featured {
+        border: 2px solid #667eea;
+        transform: scale(1.05);
+      }
+
+      .pricing-card.featured::before {
+        content: "Popular";
+        position: absolute;
+        top: 20px;
+        right: -30px;
+        background: #667eea;
+        color: white;
+        padding: 5px 40px;
+        transform: rotate(45deg);
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .price {
+        font-size: 36px;
+        font-weight: bold;
+        color: #667eea;
+        margin: 20px 0;
+      }
+
+      .price span {
+        font-size: 18px;
+        color: #666;
+        font-weight: normal;
+      }
+
+      .features {
+        list-style: none;
+        padding: 20px 0;
+        margin: 20px 0;
+        text-align: left;
+      }
+
+      .features li {
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        color: #555;
+        position: relative;
+        padding-left: 25px;
+      }
+
+      .features li:last-child {
+        border-bottom: none;
+      }
+
+      .features li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #667eea;
+        font-weight: bold;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 14px 32px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 20px;
+        width: 100%;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn:hover {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #4caf50;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        display: none;
+        z-index: 1000;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .pricing-container {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .pricing-card.featured {
+          transform: scale(1);
+        }
+
+        body {
+          padding: 20px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pricing-container" id="pricingContainer">
+      <!-- Pricing cards will be generated here -->
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+      // Pricing data - easily configurable
+      const pricingData = [
+        {
+          title: "Basic Plan",
+          price: 9.99,
+          period: "month",
+          features: [
+            "1 GB Storage",
+            "Basic Support",
+            "All Core Features",
+            "Email Support",
+          ],
+          buttonText: "Start Trial",
+          featured: false,
+        },
+        {
+          title: "Pro Plan",
+          price: 19.99,
+          period: "month",
+          features: [
+            "10 GB Storage",
+            "Priority Support",
+            "All Core Features",
+            "Advanced Analytics",
+            "24/7 Support",
+            "API Access",
+          ],
+          buttonText: "Get Started",
+          featured: true,
+        },
+        {
+          title: "Enterprise Plan",
+          price: 49.99,
+          period: "month",
+          features: [
+            "Unlimited Storage",
+            "Dedicated Support",
+            "All Features",
+            "Custom Integrations",
+            "SLA Guarantee",
+            "On-site Training",
+            "Account Manager",
+          ],
+          buttonText: "Contact Sales",
+          featured: false,
+        },
+      ];
+
+      // Function to create a pricing card
+      function createPricingCard(plan) {
+        const card = document.createElement("div");
+        card.className = `pricing-card ${plan.featured ? "featured" : ""}`;
+
+        const featuresHTML = plan.features
+          .map((feature) => `<li>${feature}</li>`)
+          .join("");
+
+        card.innerHTML = `
+                <h2 class="title">${plan.title}</h2>
+                <p class="price">$${plan.price}<span> /${plan.period}</span></p>
+                <ul class="features">
+                    ${featuresHTML}
+                </ul>
+                <button class="btn" data-plan="${plan.title}">${plan.buttonText}</button>
+            `;
+
+        // Add click event to button
+        const button = card.querySelector(".btn");
+        button.addEventListener("click", () => handleButtonClick(plan));
+
+        return card;
+      }
+
+      // Function to handle button clicks
+      function handleButtonClick(plan) {
+        // Disable button temporarily to prevent spam clicks
+        const button = event.target;
+        button.disabled = true;
+        button.textContent = "Processing...";
+
+        // Simulate API call or form submission
+        setTimeout(() => {
+          showNotification(
+            `Thank you! You've selected the ${plan.title}. Redirecting...`
+          );
+
+          // Reset button after 2 seconds
+          setTimeout(() => {
+            button.disabled = false;
+            button.textContent = plan.buttonText;
+          }, 2000);
+
+          // Here you would typically redirect or open a form
+          // window.location.href = '/checkout?plan=' + plan.title;
+        }, 500);
+      }
+
+      // Function to show notification
+      function showNotification(message) {
+        const notification = document.getElementById("notification");
+        notification.textContent = message;
+        notification.style.display = "block";
+
+        setTimeout(() => {
+          notification.style.display = "none";
+        }, 3000);
+      }
+
+      // Initialize pricing cards
+      function initPricingCards() {
+        const container = document.getElementById("pricingContainer");
+        pricingData.forEach((plan) => {
+          const card = createPricingCard(plan);
+          container.appendChild(card);
+        });
+      }
+
+      // Initialize on page load
+      document.addEventListener("DOMContentLoaded", initPricingCards);
+    </script>
+  </body>
+</html>
